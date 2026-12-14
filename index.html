@@ -221,7 +221,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 <div class="week">
 <div class="day key"><b>Mon</b>Run 1</div><div class="day"><b>Tue</b>Off-feet</div><div class="day"><b>Wed</b>Rest</div><div class="day key"><b>Thu</b>Run 2</div><div class="day"><b>Fri</b>Rest</div><div class="day opt"><b>Sat</b>Optional</div><div class="day"><b>Sun</b>Rest</div>
 </div>
-<p style="color:var(--muted)">Each week shows the sessions for the band selected above. Build-ups start at a jog and build to about 90% of top speed, then walk back. Session totals count reps only, not the warm-up or recoveries, so your watch may show more distance. Session times include the 10-minute warm-up, plus a 5-minute cool-down for off-feet sessions.</p>
+<p style="color:var(--muted)">Each week shows the sessions for the band selected above. Build-ups start at a jog and build to about 90% of top speed, then walk back. Session totals count reps only, not the warm-up or recoveries, so your watch may show more distance. Session times are training time only: add your 10-minute warm-up, plus a cool-down for off-feet sessions.</p>
 <div id="weektables"></div>
 <p style="margin-top:16px;color:var(--muted);font-size:14px">For coaches: distances assume a maximal aerobic speed (MAS) of about 3.5, 3.9, 4.3 and 4.8 m/s for the four bands. Run 1 intervals are set at 90% (Weeks 1–2) and 95% (Weeks 3–4) of MAS, 15:15s at 110% (Weeks 1–2) then 115% (Weeks 3–4), and 30:30s at 100% then 105%, for every band.</p>
 </div></section>
@@ -308,10 +308,10 @@ const render=()=>{
  const hd='<tr><th>Session</th><th class="c">'+NAME[band]+' band</th></tr>';
  const cell=(b,x,y,z)=>'<td class="c'+(b===band?' on':'')+'" data-l="'+NAME[b]+'"><span class="x">'+x+'</span>'+(y?'<span class="y">'+y+'</span>':'')+(z?'<span class="z">'+z+'</span>':'')+'</td>';
  const m=n=>(n/1000).toFixed(2)+' km';
- const d1=p=>10+p.k1*3+(p.k1-1)*2, d2=p=>10+p.bu+p.sets*p.reps*0.5+(p.sets-1)*3;
- const dO=p=>p.opt?10+p.opt.sets*p.opt.reps+(p.opt.sets-1)*3:null;
- const dA=p=>{const q=p.a.split(' × ').map(Number);return 10+q[0]*q[1]+(q[0]-1)*3+5;};
- const dB=p=>{const q=p.b.match(/\d+/g).map(Number);return 10+q[0]*q[1]+(q[0]-1)*2+5;};
+ const d1=p=>p.k1*3+(p.k1-1)*2, d2=p=>p.bu+p.sets*p.reps*0.5+(p.sets-1)*3;
+ const dO=p=>p.opt?p.opt.sets*p.opt.reps+(p.opt.sets-1)*3:null;
+ const dA=p=>{const q=p.a.split(' × ').map(Number);return q[0]*q[1]+(q[0]-1)*3;};
+ const dB=p=>{const q=p.b.match(/\d+/g).map(Number);return q[0]*q[1]+(q[0]-1)*2;};
  const v1=p=>p.k1*p.long, v2=p=>p.sets*p.reps*p.s15+p.bu*p.bl, vo=p=>p.opt?p.opt.sets*p.opt.reps*p.opt.d:0;
  const T=o=>'<div class="tile k-'+o.k+(o.opt?' opt':'')+'"><div class="t-top"><span class="t-tag"><span class="t-badge">'+o.badge+'</span>'+o.tag+'</span>'+(o.dur?'<span class="t-dur">'+o.dur+'</span>':'')+'</div><div class="t-where">'+o.where+'</div>'+(o.pre?'<div class="t-pre">'+o.pre+'</div>':'')+'<div class="t-main">'+o.main+'</div>'+(o.sub?'<div class="t-sub">'+o.sub+'</div>':'')+(o.lines||[]).map(l=>'<div class="t-line">'+l+'</div>').join('')+'<div class="t-gap"></div>'+(o.tv?'<div class="t-target"><div><small>'+o.tl+'</small><b>'+o.tv+'</b></div>'+(o.ts?'<span>'+o.ts+'</span>':'')+'</div>':'')+(o.total?'<div class="t-total">'+o.total+'</div>':'')+'</div>';
  const SUB=['Starting pace','Same pace, more reps','Faster pace: target distances go up','Lighter week at the faster pace'];
